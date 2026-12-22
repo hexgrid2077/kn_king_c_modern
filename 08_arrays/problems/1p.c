@@ -4,8 +4,9 @@
 #include <stdio.h>
 
 int main(void) {
-    bool digit_seen[10] = {false};
+    int digit_seen[10] = {0};
     int digit;
+    bool flag = false;
     long n;
 
     printf("Enter a number: ");
@@ -13,23 +14,22 @@ int main(void) {
 
     while (n > 0) {
         digit = n % 10;
-        if (digit_seen[digit])
-            break;
-        digit_seen[digit] = true;
-
-        if (n > 0) {
-            printf("Repeated digit(s): ");
-            for (int i = 0; i < 10; i++) {
-                if (digit_seen[i] > 0)
-                    printf("%d ", i);
-            }
-        }
+        digit_seen[digit] += 1;
+        if (digit_seen[digit] > 1)
+            flag = true;
         n /= 10;
-
-        else if (n == 0)
-            printf("No repeated digit\n");
     }
     
+    if (flag) {
+        printf("Repeated digit(s): ");
+        for (int i = 0; i < 10; i++) {
+            if (digit_seen[i] > 1)
+                printf("%d ", i);
+        }
+    }
+
+    else
+        printf("No repeated digits.\n");
 
     printf("\n");
     return 0;
