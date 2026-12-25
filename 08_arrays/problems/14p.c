@@ -1,63 +1,43 @@
 #include <stdio.h>
 
 int main(void) {
-    char sentence[40] = {' '};
-    char ch, termch;
-    int spaces[6] = {0}, space, totalspaces = 0;
-    int i = 0, term = 0, spot;
+    char message[40], ch, endchar;
+    int i = 0, sentence_end_pos = 0, word_first_pos = 0, word_last_pos = 0;
     printf("Enter a sentence: ");
 
+    // Record the message in an array.
     while (ch != '\n') {
         ch = getchar();
-        if (ch == '!' || ch == '?' || ch == '.' || ch == '\n') {
-            term = i;
-            termch = ch;
-            spaces[space] = i;
-        }
-        else if (ch == ' ') {
-            spaces[space] = i;
-            space++;
-            i++;
-        }
-        else {
-            sentence[i] = ch;
-            i++;
-        }
+        message[i] = ch;
+        sentence_end_pos = i;
+        i++;
     }
 
-    printf("\n");
-    printf("Termination is at: %d\n", term);
-    for (int x = 0; x < 6; x++) {
-        printf("%i ", spaces[x]);
-    }
-
-    for (int i = 0; i < 6; i++) {
-        if (spaces[i] != 0) {
-            totalspaces += 1;
+    // Now go backwards through the array and pick up the terminal character.
+    for (int i = 0; i < 40; i++) {
+        if (message[i] == '?' || message[i] == '.' || message[i] == '!') {
+            endchar = message[i];
         }
     }
-    printf("Totalspaces: %d\n", totalspaces);
-    // Outer loop: Go through the space list backwards.
-    // char firstletter = sentence[spaces[2]-1];
-    // char lastletter = sentence[spaces[1]+1];
-    // printf("%c %c", firstletter, lastletter);
-
-    for (int i = totalspaces-1; i >= 0; i--) {
-        int firstletter = spaces[i]-1, lastletter = spaces[i-1]+1;
-        //printf("firstletter \ti: %d\t", firstletter);
-        //printf("lastletter \ti-1: %d\n", lastletter);
-        for (int j = firstletter; j >= lastletter; j--) {
-            printf("%c", sentence[j]);
-        }
-        printf(" ");
-        if (i == 0) {
-            for (int k = firstletter; k <= lastletter; k--) {
-                printf("%c", sentence[k]);
+    
+    printf("Reversal of sentence:");
+    // Now go backwards through and grab any spaces, mark the spot then print to the next space or terminal character in order.
+    word_last_pos = (sentence_end_pos - 1);
+    for (int i = sentence_end_pos; i >= 0; i--) { // Going backwards through the message.
+        if (message[i] == ' ' || message[i] == endchar) {
+            word_first_pos = i;
+            for (int j = word_first_pos; j < word_last_pos; j++) {
+                printf("%c", message[j]);
             }
-            return 0;
         }
+        word_last_pos = word_first_pos;
     }
-        
-    printf("%c", termch);
+    // Print first/last word...
+    printf(" ");
+    for (int j = 0; j < word_last_pos; j++) {
+        printf("%c", message[j]);
+    }
+    printf("%c", endchar);
+
     printf("\n");
 }
