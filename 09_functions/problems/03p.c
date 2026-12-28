@@ -31,12 +31,12 @@ int main(void) {
     
 
     gameboard[curr_y][curr_x] = alphabet[0];
-    gameboard[][] = generate_random_walk(gameboard, failure, new_x, new_y, curr_x, curr_y, alphabet);
+    gameboard[12][12] = generate_random_walk(gameboard, failure, new_x, new_y, curr_x, curr_y, alphabet);
     print_array(gameboard, x, y);
     return 0;
 }
 
-char generate_random_walk(char gameboard[12][12], int failure, int new_x, int new_y, int curr_x, int curr_y, char alphabet[26]) {
+char generate_random_walk(char gameboard[][12], int failure, int new_x, int new_y, int curr_x, int curr_y, char alphabet[26]) {
     // Note using random to turn
     for (int i = 1; i < 26; i++) {
         int direction = rand() % 4;

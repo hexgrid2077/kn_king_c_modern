@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-int sort_array(int array[], int n);
+int selection_sort(int array[], int n);
 
 int main(void) {
     int n = 6, entry = 1, i = 0;
@@ -19,23 +19,24 @@ int main(void) {
     
     printf("\nSorting array...\n\n");
     // FIXME: I'm not sure how to get this to keep calling itself and running without an infinite loop.
-    for (int i = 0; i < n; i++)
-        array[n] = sort_array(array, n);
+    printf("Trying to get it to continue sorting after the first run...\n");
+    array[n] = selection_sort(array, (n-1));
 
     printf("\n");
 }
 
-int sort_array(int array[], int n) {
+int selection_sort(int array[], int n) {
     int largest = 0, i = 0;
-    printf("Printing passed through array: \n");
+    printf("Array passed into function: \n");
     for (int i = 0; i < 6; i++)
         printf("%d ", array[i]);
 
+    // Find the largest number in the array by comparing each.
     for (int i = 0; i < n; i++) {
         if (array[i] > largest)
             largest = array[i];
     }
-    // find largest --- fuck this is getting big. 
+    // Replacing the original slot with the largest number with a 0 -- Our placeholder.
     for (int i = 0; i < n; i++) {
         if (array[i] == largest) {
             array[i] = 0;
@@ -44,13 +45,15 @@ int sort_array(int array[], int n) {
     }
     printf("\nThe largest number is %d\n", largest);
     printf("Now onto the while loop...\n");
+    
     while (n > 0) {
         int last_spot = (n - 1);
         array[last_spot] = largest;
         n--;
         break;
     }
-    printf("\n\nPrinting new array: \n");
+
+    printf("\nPrinting new array: \n");
     for (int i = 0; i < 6; i++)
         printf("%d ", array[i]);
 
