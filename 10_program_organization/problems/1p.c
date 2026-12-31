@@ -20,7 +20,7 @@ bool is_full(void) {
 }
 
 void push(char i) {
-    if (is_full())
+    if (is_full)
         printf("Stack overflow! (Full)\n");
         // stack_overflow();
     else
