@@ -5,23 +5,24 @@ int digits[3][MAX_DIGITS * 4];
 
 const int segments[10][7] = {
     // First element starts on the top bar and goes clockwise. Last element will be the middle horizontal cross line.
-    [0] = {1, 1, 1, 1, 1, 1, 0},
+    // NOTE: I put a 2 for a "_" and 1 for "|" and 0 for " ".
+    [0] = {2, 1, 1, 2, 1, 1, 0},
     [1] = {0, 1, 1, 0, 0, 0, 0},
-    [2] = {1, 1, 0, 1, 1, 0, 1},
-    [3] = {1, 1, 1, 1, 0, 0, 1},
-    [4] = {0, 1, 1, 0, 0, 1, 1},
-    [5] = {1, 0, 1, 1, 0, 1, 1},
-    [6] = {1, 0, 1, 1, 1, 1, 1},
-    [7] = {1, 1, 1, 0, 0, 0, 0},
-    [8] = {1, 1, 1, 1, 1, 1, 1},
-    [9] = {1, 1, 1, 1, 0, 1, 1}};
+    [2] = {2, 1, 0, 2, 1, 0, 2},
+    [3] = {2, 1, 1, 2, 0, 0, 2},
+    [4] = {0, 1, 1, 0, 0, 1, 2},
+    [5] = {2, 0, 1, 2, 0, 1, 2},
+    [6] = {2, 0, 1, 2, 1, 1, 2},
+    [7] = {2, 1, 1, 0, 0, 0, 0},
+    [8] = {2, 1, 1, 2, 1, 1, 2},
+    [9] = {2, 1, 1, 2, 0, 1, 2}};
 
 int digits[3][40] = {
     // An array of characters with 4 rows (since each segment is 4 characters high)
     // and MAX_DIGITS * 4 columns (digits are 3 characters wide but a space is needed for readability)
-    [0] = {0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0},
-    [1] = {1,1,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0},
-    [2] = {1,1,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0},
+    [0] = {0,2,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0},
+    [1] = {1,2,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0},
+    [2] = {1,2,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0},
 };
 
 void clear_digits_array(void);
@@ -39,6 +40,7 @@ int main(void) {
         printf(" %d", number[i]);
     printf("\n");
     process_digit(8, 0);
+    // TODO: Just get the manual one here working to see what it looks like.
     print_digits_array();
     printf("\n");
 }
@@ -69,19 +71,19 @@ void process_digit(int digit, int position) {
         case 8: min_spot = 32, max_spot = 35; break;
         case 9: min_spot = 36, max_spot = 39; break;
     }
-    // ROW 1 (digits[0][0-3])
+    // ROW 0 (digits[0][0-3])
     // TODO: Get the first row entered here... Let's do an 8.
     // HACK: Try just putting one letter together. it should only be " _ "
     for (int i = min_spot; i < max_spot; i++) {
-        // printf("hello world.\n");
-        digits[0][1] = segments[8][0]; // Top row will always just be one possible slot and the rest zeros.
+        // FIXME: digits[0][1] = segments[8][0]; // Top row will always just be one possible slot and the rest zeros.
+        // FIXME: Have to tap into the "segments" array here.
     }
     // ^-- If this actually works, we'd have to repeat it for each number.
 
-    // ROW 2 (digits[1][0-3])
+    // ROW 1 (digits[1][0-3])
     // HACK: Second row for position '0' for an 8 should be "|_|"
 
-    // ROW 3 (digits[2][0-3])
+    // ROW 2 (digits[2][0-3])
     // HACK: Third row for position '0' for an 8 should be "|_|"
     // ROW 1  _
     // ROW 2 |_|
@@ -90,17 +92,20 @@ void process_digit(int digit, int position) {
 
 // TODO: Displays the rows of the digits array, each on a single line producing output like a digital clock.
 void print_digits_array(void) {
-    // ROW 1 -- Like the process_digit funct but printing it.
+    // ROW 0 -- Like the process_digit funct but printing it.
     for (int i = 0; i < 3; i++) {
         for (int j = 0; j < 40; j++) {
             if (digits[i][j] == 0)
                 printf(" ");
             else if (digits[i][j] == 1)
                 printf("_");
+            else if (digits[i][j] == 2)
+                printf("|");
         }
-
+        printf("\n");
     }
-    // ROW 2 -- Like the process_digit funct but printing it.
+    // ROW 1 -- Like the process_digit funct but printing it.
     // HACK: This will also require | or _ differentiation.. maybe | is 1 and _ is 2...
+    // ROW 2 -- Put more here.
 }
 
